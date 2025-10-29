@@ -1,12 +1,841 @@
+/**
+ * Theme Name: Printer Parts Pro
+ * Description: Custom WooCommerce theme combining Printer Parts Point header/slider with Parts Baba product/footer design
+ * Version: 1.0
+ * Author: Your Name
+ */
+
+// ============================================
+// FILE: style.css
+// ============================================
 /*
-Theme Name: Theme Pro (Ecommerce Starter)
-Theme URI:  https://github.com/cyber-agent0/Theme
-Author:     YourBrand / cyber-agent0
-Author URI: https://github.com/cyber-agent0
-Description: Modern, responsive WooCommerce-ready e-commerce theme scaffold (grid-based, conversion-optimized).
-Version:    1.0.0
-License:    GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: theme-pro
-Tags: e-commerce, woocommerce, responsive, grid, dark-mode, gallery, product-cards
+Theme Name: Printer Parts Pro
+Description: Custom WooCommerce theme
+Version: 1.0
+Author: Your Name
 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f8f9fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles - Printer Parts Point */
+.top-bar {
+    background: #1a1f3a;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.top-bar-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: white;
+    font-size: 14px;
+}
+
+.whatsapp-number {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.gst-note {
+    color: #ccc;
+}
+
+.main-header {
+    background: #1e3a8a;
+    padding: 20px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-circle {
+    background: #fbbf24;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.logo-text {
+    color: #1e3a8a;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: white;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #06b6d4;
+    color: #1e3a8a;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Slider Styles - Printer Parts Point */
+.hero-slider {
+    background: #000;
+    padding: 60px 0;
+    position: relative;
+}
+
+.slider-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.coming-soon-box {
+    background: linear-gradient(135deg, #06b6d4 0%, #1e40af 100%);
+    border-radius: 15px;
+    padding: 30px;
+    display: inline-block;
+}
+
+.coming-soon-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.megaphone {
+    font-size: 50px;
+}
+
+.coming-text {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.ready-list {
+    color: white;
+    font-size: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.cod-section {
+    text-align: right;
+}
+
+.cod-text {
+    color: #ffd700;
+    font-size: 80px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.cod-subtext {
+    color: white;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #666;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #1e40af;
+}
+
+/* Products Section - Parts Baba Style */
+.products-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 42px;
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+.view-all {
+    color: #06b6d4;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
+}
+
+.product-image-wrapper {
+    position: relative;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #dc2626;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+.product-actions {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    background: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-brand {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.product-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.product-pricing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.current-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.original-price {
+    font-size: 18px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.add-to-cart {
+    width: 100%;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.add-to-cart:hover {
+    background: #1e40af;
+}
+
+.save-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #dc2626;
+    color: white;
+    padding: 6px 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Footer - Parts Baba Style */
+.site-footer {
+    background: #f3f4f6;
+    padding: 50px 0 30px;
+}
+
+.payment-methods {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.payment-text {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.quality-badge {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.badge-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    background: #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+}
+
+.quality-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 5px;
+}
+
+.quality-subtitle {
+    font-size: 18px;
+    color: #666;
+}
+
+.footer-content {
+    border-top: 1px solid #ddd;
+    padding-top: 40px;
+}
+
+.footer-section {
+    margin-bottom: 30px;
+}
+
+.footer-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+.company-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.contact-hours {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.contact-phone {
+    font-size: 28px;
+    color: #06b6d4;
+    font-weight: bold;
+    margin: 20px 0;
+    display: block;
+}
+
+.contact-address,
+.contact-email {
+    color: #666;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e3a8a;
+    font-size: 20px;
+    transition: all 0.3s;
+}
+
+.social-icon:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #1e3a8a;
+}
+
+@media (max-width: 768px) {
+    .slider-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .cod-section {
+        text-align: center;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 32px;
+    }
+}
+
+// ============================================
+// FILE: functions.php
+// ============================================
+<?php
+/**
+ * Theme Functions
+ */
+
+// Theme Setup
+function printer_parts_setup() {
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('woocommerce');
+    add_theme_support('wc-product-gallery-zoom');
+    add_theme_support('wc-product-gallery-lightbox');
+    add_theme_support('wc-product-gallery-slider');
+    
+    register_nav_menus(array(
+        'primary' => __('Primary Menu', 'printer-parts'),
+        'footer' => __('Footer Menu', 'printer-parts'),
+    ));
+}
+add_action('after_setup_theme', 'printer_parts_setup');
+
+// Enqueue Styles and Scripts
+function printer_parts_scripts() {
+    wp_enqueue_style('printer-parts-style', get_stylesheet_uri());
+    wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+    wp_enqueue_script('printer-parts-script', get_template_directory_uri() . '/js/main.js', array('jquery'), '1.0', true);
+}
+add_action('wp_enqueue_scripts', 'printer_parts_scripts');
+
+// Register Widget Areas
+function printer_parts_widgets_init() {
+    register_sidebar(array(
+        'name' => __('Footer Column 1', 'printer-parts'),
+        'id' => 'footer-1',
+        'before_widget' => '<div class="footer-widget">',
+        'after_widget' => '</div>',
+        'before_title' => '<h3 class="footer-title">',
+        'after_title' => '</h3>',
+    ));
+    
+    register_sidebar(array(
+        'name' => __('Footer Column 2', 'printer-parts'),
+        'id' => 'footer-2',
+        'before_widget' => '<div class="footer-widget">',
+        'after_widget' => '</div>',
+        'before_title' => '<h3 class="footer-title">',
+        'after_title' => '</h3>',
+    ));
+}
+add_action('widgets_init', 'printer_parts_widgets_init');
+
+// Custom WooCommerce Settings
+function printer_parts_woocommerce_setup() {
+    add_theme_support('woocommerce', array(
+        'thumbnail_image_width' => 300,
+        'single_image_width' => 600,
+        'product_grid' => array(
+            'default_rows' => 3,
+            'min_rows' => 1,
+            'max_rows' => 8,
+            'default_columns' => 4,
+            'min_columns' => 2,
+            'max_columns' => 5,
+        ),
+    ));
+}
+add_action('after_setup_theme', 'printer_parts_woocommerce_setup');
+
+// Remove WooCommerce Default Styles
+add_filter('woocommerce_enqueue_styles', '__return_false');
+
+// Custom Product Loop
+remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
+add_action('woocommerce_before_shop_loop_item_title', 'custom_product_thumbnail', 10);
+
+function custom_product_thumbnail() {
+    global $product;
+    ?>
+    <div class="product-image-wrapper">
+        <?php if ($product->is_on_sale()) : ?>
+            <span class="discount-badge">
+                <?php 
+                $percentage = round((($product->get_regular_price() - $product->get_sale_price()) / $product->get_regular_price()) * 100);
+                echo '-' . $percentage . '%';
+                ?>
+            </span>
+        <?php endif; ?>
+        
+        <a href="<?php echo get_permalink(); ?>">
+            <?php echo woocommerce_get_product_thumbnail(); ?>
+        </a>
+        
+        <div class="product-actions">
+            <button class="action-btn wishlist-btn" data-product-id="<?php echo $product->get_id(); ?>">
+                <i class="far fa-heart"></i>
+            </button>
+            <button class="action-btn quick-view-btn" data-product-id="<?php echo $product->get_id(); ?>">
+                <i class="far fa-eye"></i>
+            </button>
+        </div>
+    </div>
+    <?php
+}
+
+// Theme Customizer
+function printer_parts_customize_register($wp_customize) {
+    // Contact Settings
+    $wp_customize->add_section('contact_settings', array(
+        'title' => __('Contact Settings', 'printer-parts'),
+        'priority' => 30,
+    ));
+    
+    $wp_customize->add_setting('whatsapp_number', array(
+        'default' => '9990774445',
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+    
+    $wp_customize->add_control('whatsapp_number', array(
+        'label' => __('WhatsApp Number', 'printer-parts'),
+        'section' => 'contact_settings',
+        'type' => 'text',
+    ));
+    
+    $wp_customize->add_setting('phone_number', array(
+        'default' => '+91 73036 00605',
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+    
+    $wp_customize->add_control('phone_number', array(
+        'label' => __('Phone Number', 'printer-parts'),
+        'section' => 'contact_settings',
+        'type' => 'text',
+    ));
+}
+add_action('customize_register', 'printer_parts_customize_register');
+
+// ============================================
+// FILE: header.php
+// ============================================
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+    <meta charset="<?php bloginfo('charset'); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+            <i class="fab fa-whatsapp" style="color: #25d366; font-size: 18px;"></i>
+            <span>For any queries only whatsapp:-</span>
+            <span class="whatsapp-number"><?php echo get_theme_mod('whatsapp_number', '9990774445'); ?></span>
+            <span class="gst-note">(All Price Exclusive 18% GST)</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-circle">
+                    <div class="logo-text">
+                        PRINTER<br>PARTS<br>POINT
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-icons">
+                <i class="fas fa-search" style="font-size: 20px; cursor: pointer;"></i>
+                <a href="<?php echo get_permalink(get_option('woocommerce_myaccount_page_id')); ?>">
+                    <i class="fas fa-user" style="font-size: 20px; color: white;"></i>
+                </a>
+                <div class="cart-icon">
+                    <a href="<?php echo wc_get_cart_url(); ?>">
+                        <i class="fas fa-shopping-cart" style="font-size: 20px; color: white;"></i>
+                        <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+// ============================================
+// FILE: footer.php
+// ============================================
+<?php
+?>
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+            <p class="payment-text">Visa, Mastercard, UPI</p>
+        </div>
+        
+        <!-- Quality Badge -->
+        <div class="quality-badge">
+            <div class="badge-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="quality-title">Assured Quality</h3>
+            <p class="quality-subtitle">Customer's First Choice</p>
+        </div>
+        
+        <!-- Footer Content -->
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">Contact Us</h3>
+                <p class="company-name">Partsbaba Venture Pvt. Ltd.</p>
+                <p class="contact-hours">Call us between (Mon - Sat) 10 AM - 6 PM</p>
+                <a href="tel:+917303600605" class="contact-phone">+91 73036 00605</a>
+                <p class="contact-address">
+                    E-49/7, Pocket D, Okhla Phase II,<br>
+                    Okhla Industrial Estate,<br>
+                    New Delhi, Delhi 110020
+                </p>
+                <p class="contact-email">care@partsbaba.com</p>
+                
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">Useful Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Manufacturer Collaboration</a></li>
+                    <li><a href="#">Partner Login</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>
+
+// ============================================
+// FILE: index.php
+// ============================================
+<?php
+get_header();
+?>
+
+<!-- Hero Slider -->
+<section class="hero-slider">
+    <div class="container">
+        <div class="slider-content">
+            <div class="coming-soon-box">
+                <div class="coming-soon-inner">
+                    <div class="megaphone">📢</div>
+                    <div>
+                        <div class="coming-text">COMING<br>SOON</div>
+                    </div>
+                </div>
+                <div class="ready-list">READY YOUR LIST</div>
+            </div>
+            
+            <div class="cod-section">
+                <div class="cod-text">COD</div>
+                <div class="cod-subtext">Cash On Delivery</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slider-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">New Arrival</h2>
+            <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="view-all">View all</a>
+        </div>
+        
+        <div class="products-grid">
+            <?php
+            $args = array(
+                'post_type' => 'product',
+                'posts_per_page' => 8,
+                'orderby' => 'date',
+                'order' => 'DESC'
+            );
+            
+            $loop = new WP_Query($args);
+            
+            if ($loop->have_posts()) {
+                while ($loop->have_posts()) : $loop->the_post();
+                    wc_get_template_part('content', 'product');
+                endwhile;
+            }
+            wp_reset_postdata();
+            ?>
+        </div>
+    </div>
+</section>
+
+<?php
+get_footer();
+?>
